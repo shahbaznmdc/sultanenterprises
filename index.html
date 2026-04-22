@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sultan Enterprises Aadhar Centre – E-Seva Kendra, Mandangad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#0a2463; --blue:#1e4db7; --sky:#3a86ff; --saffron:#ff9933;
+    --green:#138808; --white:#fff; --offwhite:#f4f7ff; --light:#e8eeff;
+    --text:#1a1a2e; --muted:#5a6480; --shadow:0 4px 24px rgba(10,36,99,.10); --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Source Sans 3',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:66px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+  .nav-brand{display:flex;align-items:center;gap:12px}
+  .flag-strip{width:6px;height:38px;border-radius:3px;background:linear-gradient(to bottom,#ff9933 33%,#fff 33% 66%,#138808 66%)}
+  .nav-logo{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),#e68000);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;color:#fff;font-family:'Merriweather',serif;flex-shrink:0}
+  .nav-title{color:#fff;font-family:'Merriweather',serif;font-size:1rem;line-height:1.25}
+  .nav-title span{display:block;font-size:.67rem;font-family:'Source Sans 3',sans-serif;color:#adc4ff;font-weight:400}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{color:#c5d5ff;text-decoration:none;font-size:.93rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{background:var(--saffron);color:#fff;border:none;padding:9px 20px;border-radius:8px;font-weight:700;font-size:.88rem;cursor:pointer;text-decoration:none;transition:background .2s;white-space:nowrap}
+  .nav-cta:hover{background:#e68800}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .hamburger span{width:26px;height:2px;background:#fff;border-radius:2px}
+
+  /* HERO */
+  .hero{min-height:92vh;background:linear-gradient(135deg,var(--navy) 0%,#1a3a8f 55%,#1e4db7 100%);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:60px 7%;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/svg%3E");animation:bgMove 20s linear infinite}
+  @keyframes bgMove{from{background-position:0 0}to{background-position:60px 60px}}
+  .hero-content{position:relative;z-index:2}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:6px 16px;border-radius:30px;margin-bottom:22px;font-size:.78rem;color:#adc4ff;font-weight:600;letter-spacing:.5px}
+  .hero h1{font-family:'Merriweather',serif;font-size:clamp(1.8rem,4vw,3rem);color:#fff;line-height:1.2;margin-bottom:8px}
+  .hero h1 .accent{color:var(--saffron)}
+  .hero-hindi{font-family:'Noto Sans Devanagari',sans-serif;font-size:1.1rem;color:#adc4ff;margin-bottom:18px;font-weight:600}
+  .hero p{color:#c5d5ff;font-size:1rem;line-height:1.7;margin-bottom:30px}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn-primary{background:var(--saffron);color:#fff;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:8px;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 16px rgba(255,153,51,.4)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,153,51,.5)}
+  .btn-wa{background:#25D366;color:#fff;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:8px;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 16px rgba(37,211,102,.35)}
+  .btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.5)}
+  .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3);padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.9rem;transition:all .2s}
+  .btn-outline:hover{background:rgba(255,255,255,.08);border-color:#fff}
+  .hero-stats{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+  .stat{border-left:3px solid var(--saffron);padding-left:14px}
+  .stat strong{display:block;font-size:1.7rem;color:#fff;font-family:'Merriweather',serif}
+  .stat span{font-size:.78rem;color:#8aafff}
+
+  /* Hero illustration */
+  .hero-illustration{position:relative;z-index:2;display:flex;align-items:center;justify-content:center}
+  .hero-card{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:28px;backdrop-filter:blur(10px);position:relative;animation:floatCard 3s ease-in-out infinite;max-width:360px;width:100%}
+  @keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .hero-card-title{color:#fff;font-family:'Merriweather',serif;font-size:1rem;margin-bottom:4px}
+  .hero-card-sub{color:#adc4ff;font-family:'Noto Sans Devanagari',sans-serif;font-size:.8rem;margin-bottom:16px}
+  .hero-mini-services{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  .hms{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 4px;text-align:center;border:1px solid rgba(255,255,255,.1)}
+  .hms span{display:block;font-size:1.4rem;margin-bottom:3px}
+  .hms p{color:#c5d5ff;font-size:.65rem;font-weight:600}
+  .float-chip{position:absolute;border-radius:12px;padding:9px 14px;font-size:.74rem;font-weight:700;color:#fff;white-space:nowrap}
+  .float-chip-1{top:-16px;right:-12px;background:var(--saffron);box-shadow:0 4px 14px rgba(255,153,51,.5);animation:fc1 2.5s ease-in-out infinite}
+  .float-chip-2{bottom:-14px;left:-8px;background:#25D366;box-shadow:0 4px 14px rgba(37,211,102,.5);animation:fc2 3s ease-in-out infinite}
+  @keyframes fc1{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+  @keyframes fc2{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-7px) rotate(-2deg)}}
+
+  /* TICKER */
+  .ticker-wrap{background:var(--saffron);overflow:hidden;padding:10px 0}
+  .ticker{display:flex;animation:ticker 30s linear infinite;white-space:nowrap}
+  .ticker span{padding:0 36px;color:#fff;font-weight:700;font-size:.88rem}
+  .ticker span::before{content:'✦  '}
+  @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* SECTIONS */
+  section{padding:80px 5%}
+  .section-label{text-align:center;margin-bottom:12px;font-size:.74rem;font-weight:700;letter-spacing:2px;color:var(--sky);text-transform:uppercase}
+  .section-title{text-align:center;font-family:'Merriweather',serif;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--navy);margin-bottom:6px}
+  .section-hindi{text-align:center;font-family:'Noto Sans Devanagari',sans-serif;color:var(--muted);font-size:.95rem;margin-bottom:46px}
+  .divider{width:60px;height:4px;background:var(--saffron);border-radius:2px;margin:10px auto 0}
+
+  /* SERVICES */
+  #services{background:var(--offwhite)}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+  .service-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(10,36,99,.06);transition:transform .25s,box-shadow .25s}
+  .service-card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(10,36,99,.14)}
+  .service-card-img{width:100%;height:130px;display:block;overflow:hidden}
+  .service-card-body{padding:18px 20px 22px}
+  .service-card h3{font-family:'Merriweather',serif;font-size:.96rem;color:var(--navy);margin-bottom:4px}
+  .service-card .hn{font-family:'Noto Sans Devanagari',sans-serif;color:var(--muted);font-size:.8rem;margin-bottom:8px}
+  .service-card p{font-size:.83rem;color:var(--muted);line-height:1.6}
+  .service-tag{display:inline-block;margin-top:10px;padding:3px 10px;background:var(--light);color:var(--blue);border-radius:20px;font-size:.72rem;font-weight:700}
+
+  /* WHY */
+  #why{background:#fff}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;max-width:960px;margin:0 auto}
+  .why-card{text-align:center;padding:30px 20px;border-radius:var(--radius);background:var(--offwhite);border:1px solid var(--light);transition:background .2s,transform .2s}
+  .why-card:hover{background:var(--light);transform:translateY(-4px)}
+  .why-icon{font-size:2.2rem;margin-bottom:12px}
+  .why-card h3{font-family:'Merriweather',serif;color:var(--navy);font-size:.96rem;margin-bottom:4px}
+  .why-card .wh{font-family:'Noto Sans Devanagari',sans-serif;font-size:.78rem;color:var(--muted);margin-bottom:8px}
+  .why-card p{font-size:.83rem;color:var(--muted);line-height:1.55}
+
+  /* ABOUT */
+  #about{background:var(--navy)}
+  .about-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+  .about-text .section-label{text-align:left;color:var(--saffron)}
+  .about-text .section-title{text-align:left;color:#fff}
+  .about-text .section-hindi{text-align:left;color:#8aafff}
+  .about-text .divider{margin:10px 0 0}
+  .about-text p{color:#c5d5ff;line-height:1.75;font-size:.94rem;margin-top:18px}
+  .about-highlights{display:flex;flex-direction:column;gap:13px;margin-top:22px}
+  .highlight{display:flex;align-items:flex-start;gap:12px}
+  .highlight-dot{width:9px;height:9px;background:var(--saffron);border-radius:50%;margin-top:5px;flex-shrink:0}
+  .highlight p{color:#c5d5ff;font-size:.88rem}
+  .about-visual{display:flex;flex-direction:column;gap:14px}
+  .about-eseva{border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+  .about-stat-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:18px 22px;display:flex;align-items:center;gap:16px}
+  .asc-num{font-family:'Merriweather',serif;font-size:1.8rem;color:var(--saffron);white-space:nowrap}
+  .asc-label{color:#c5d5ff;font-size:.83rem;line-height:1.4}
+  .asc-label strong{display:block;color:#fff;font-size:.92rem}
+
+  /* CONTACT */
+  #contact{background:var(--offwhite)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:960px;margin:0 auto}
+  .contact-card{background:#fff;border-radius:var(--radius);padding:32px 28px;box-shadow:var(--shadow)}
+  .contact-card h3{font-family:'Merriweather',serif;color:var(--navy);margin-bottom:4px;font-size:1.1rem}
+  .contact-card .ch{font-family:'Noto Sans Devanagari',sans-serif;color:var(--muted);font-size:.87rem;margin-bottom:20px}
+  .contact-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+  .ci-icon{width:40px;height:40px;border-radius:10px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+  .contact-item strong{display:block;color:var(--navy);font-size:.83rem;font-weight:700;margin-bottom:2px}
+  .contact-item span{color:var(--muted);font-size:.86rem;line-height:1.5}
+  .contact-item a{color:var(--blue);text-decoration:none;font-size:.93rem;font-weight:600}
+  .contact-item a:hover{text-decoration:underline}
+  .cta-btns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+  .btn-cwa{background:#25D366;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;font-size:.9rem;transition:background .2s}
+  .btn-cwa:hover{background:#1da851}
+  .btn-cmap{background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;font-size:.9rem;transition:background .2s}
+  .btn-cmap:hover{background:var(--blue)}
+  .map-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .map-embed{width:100%;flex:1;min-height:280px;border:none}
+  .map-footer{padding:13px 16px;border-top:1px solid var(--light)}
+  .map-footer p{font-size:.79rem;color:var(--muted)}
+  .map-footer strong{color:var(--navy)}
+
+  /* FOOTER */
+  footer{background:#06122e;color:#8aafff;text-align:center;padding:26px 5%;font-size:.85rem}
+  footer strong{color:#fff}
+  .footer-flag{margin-bottom:6px;font-size:1.4rem}
+  .footer-links{display:flex;justify-content:center;gap:18px;margin-top:10px;flex-wrap:wrap}
+  .footer-links a{color:#8aafff;text-decoration:none;transition:color .2s;font-size:.81rem}
+  .footer-links a:hover{color:#fff}
+
+  /* FLOAT WA */
+  .float-wa{position:fixed;bottom:28px;right:28px;z-index:999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(37,211,102,.5);text-decoration:none;animation:pulse 2.5s infinite;transition:transform .2s}
+  .float-wa:hover{transform:scale(1.1)}
+  @keyframes pulse{0%,100%{box-shadow:0 6px 20px rgba(37,211,102,.5)}50%{box-shadow:0 6px 32px rgba(37,211,102,.8)}}
+
+  /* MOBILE */
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;min-height:auto;padding:50px 5%}
+    .hero-illustration{display:none}
+    .about-inner,.contact-grid{grid-template-columns:1fr;gap:24px}
+    .nav-links,.nav-cta{display:none}
+    .hamburger{display:flex}
+    nav{padding:0 4%}
+    section{padding:56px 4%}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="flag-strip"></div>
+    <div class="nav-logo">SE</div>
+    <div class="nav-title">
+      Sultan Enterprises Aadhar Centre
+      <span>E-Seva Kendra | ई-सेवा केंद्र | Mandangad, Ratnagiri</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/919930555145?text=Hello%20Sultan%20Enterprises%2C%20I%20need%20help%20with%20a%20government%20service." target="_blank">📲 WhatsApp</a>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">🇮🇳 Authorised E-Seva Kendra · Mandangad, Ratnagiri</div>
+    <h1>Sultan Enterprises<br><span class="accent">Aadhar Centre</span></h1>
+    <div class="hero-hindi">ई-सेवा केंद्र — मंडणगड, रत्नागिरी</div>
+    <p>Your trusted Aadhaar & government services centre in Mandangad. We handle Aadhaar enrollment, PAN card, Voter ID, government schemes, job forms and much more — fast, affordable and reliable.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">📋 Our Services</a>
+      <a href="https://wa.me/919930555145?text=Hello%20Sultan%20Enterprises%2C%20I%20need%20help%20with%20a%20government%20service." class="btn-wa" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Us
+      </a>
+      <a href="#contact" class="btn-outline">📍 Find Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>5000+</strong><span>Happy Customers</span></div>
+      <div class="stat"><strong>10+</strong><span>Services Offered</span></div>
+      <div class="stat"><strong>5★</strong><span>Trusted Rating</span></div>
+    </div>
+  </div>
+
+  <div class="hero-illustration">
+    <div class="hero-card" style="position:relative">
+      <div class="float-chip float-chip-1">✅ Authorised Centre</div>
+      <div class="hero-card-title">Sultan Enterprises Aadhar Centre</div>
+      <div class="hero-card-sub">ई-सेवा केंद्र | Mandangad, Ratnagiri</div>
+      <!-- Firm Banner SVG -->
+      <svg viewBox="0 0 310 100" width="100%" style="border-radius:10px;margin-bottom:16px" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a2463"/><stop offset="100%" stop-color="#1e4db7"/></linearGradient>
+        </defs>
+        <rect width="310" height="100" rx="10" fill="url(#bg1)"/>
+        <rect x="0" y="0" width="310" height="7" rx="4" fill="#ff9933"/>
+        <rect x="0" y="7" width="310" height="7" fill="white" opacity="0.2"/>
+        <rect x="0" y="14" width="310" height="7" rx="4" fill="#138808"/>
+        <!-- Ashoka Chakra -->
+        <circle cx="46" cy="62" r="26" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+        <circle cx="46" cy="62" r="4" fill="rgba(255,255,255,0.5)"/>
+        <line x1="46" y1="36" x2="46" y2="88" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+        <line x1="20" y1="62" x2="72" y2="62" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+        <line x1="27" y1="43" x2="65" y2="81" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <line x1="65" y1="43" x2="27" y2="81" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <!-- Circle dots around chakra -->
+        <circle cx="46" cy="37" r="2" fill="rgba(255,255,255,0.4)"/>
+        <circle cx="46" cy="87" r="2" fill="rgba(255,255,255,0.4)"/>
+        <circle cx="21" cy="62" r="2" fill="rgba(255,255,255,0.4)"/>
+        <circle cx="71" cy="62" r="2" fill="rgba(255,255,255,0.4)"/>
+        <!-- Text block -->
+        <text x="84" y="47" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="white">Sultan Enterprises</text>
+        <text x="84" y="63" font-family="Georgia,serif" font-size="11" fill="#ff9933" font-weight="bold">Aadhar Centre</text>
+        <text x="84" y="77" font-family="Arial" font-size="9" fill="#adc4ff">E-Seva Kendra | ई-सेवा केंद्र</text>
+        <text x="84" y="90" font-family="Arial" font-size="8" fill="rgba(255,255,255,0.55)">Mandangad, Ratnagiri – 415203</text>
+      </svg>
+      <div class="hero-mini-services">
+        <div class="hms"><span>🪪</span><p>Aadhaar</p></div>
+        <div class="hms"><span>💳</span><p>PAN Card</p></div>
+        <div class="hms"><span>🗳️</span><p>Voter ID</p></div>
+        <div class="hms"><span>🏛️</span><p>Schemes</p></div>
+      </div>
+      <div class="float-chip float-chip-2">📞 +91 99305 55145</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Aadhaar Enrollment</span><span>PAN Card Services</span><span>Voter ID</span>
+    <span>Government Schemes</span><span>Job Form Filling</span><span>Birth Certificate</span>
+    <span>Income Certificate</span><span>Aadhaar Update</span><span>Caste Certificate</span>
+    <span>Aadhaar Enrollment</span><span>PAN Card Services</span><span>Voter ID</span>
+    <span>Government Schemes</span><span>Job Form Filling</span><span>Birth Certificate</span>
+    <span>Income Certificate</span><span>Aadhaar Update</span><span>Caste Certificate</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">What We Offer</p>
+  <h2 class="section-title">Our Services</h2>
+  <p class="section-hindi">हमारी सेवाएं</p>
+  <div class="divider" style="margin-bottom:46px"></div>
+  <div class="services-grid">
+
+    <!-- 1 AADHAAR ENROLLMENT -->
+    <div class="service-card">
+      <svg class="service-card-img" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="130" fill="#dce8ff"/>
+        <rect x="35" y="22" width="190" height="88" rx="12" fill="#1e4db7"/>
+        <rect x="35" y="22" width="190" height="18" rx="12" fill="#0a2463"/>
+        <rect x="35" y="32" width="190" height="8" fill="#0a2463"/>
+        <rect x="35" y="22" width="7" height="88" rx="3" fill="#ff9933"/>
+        <text x="56" y="35" font-family="Arial" font-size="7.5" fill="#adc4ff" font-weight="bold">UNIQUE IDENTIFICATION AUTHORITY OF INDIA</text>
+        <text x="56" y="45" font-family="Arial" font-size="8" fill="white" font-weight="bold">आधार / AADHAAR</text>
+        <circle cx="67" cy="70" r="16" fill="rgba(255,255,255,0.15)"/>
+        <circle cx="67" cy="65" r="7" fill="#c5d5ff"/>
+        <path d="M51 88 Q67 76 83 88" fill="#c5d5ff"/>
+        <rect x="92" y="60" width="75" height="6" rx="3" fill="rgba(255,255,255,0.55)"/>
+        <rect x="92" y="70" width="55" height="5" rx="2" fill="rgba(255,255,255,0.35)"/>
+        <rect x="92" y="79" width="65" height="5" rx="2" fill="rgba(255,255,255,0.35)"/>
+        <circle cx="95" cy="97" r="3" fill="#adc4ff"/><circle cx="103" cy="97" r="3" fill="#adc4ff"/><circle cx="111" cy="97" r="3" fill="#adc4ff"/>
+        <circle cx="123" cy="97" r="3" fill="#adc4ff"/><circle cx="131" cy="97" r="3" fill="#adc4ff"/><circle cx="139" cy="97" r="3" fill="#adc4ff"/>
+        <rect x="175" y="57" width="36" height="36" rx="4" fill="rgba(255,255,255,0.12)"/>
+        <rect x="179" y="61" width="10" height="10" rx="1" fill="rgba(255,255,255,0.55)"/>
+        <rect x="193" y="61" width="10" height="10" rx="1" fill="rgba(255,255,255,0.55)"/>
+        <rect x="179" y="75" width="10" height="10" rx="1" fill="rgba(255,255,255,0.55)"/>
+        <rect x="193" y="75" width="4" height="4" rx="0.5" fill="rgba(255,255,255,0.55)"/>
+        <rect x="199" y="75" width="4" height="4" rx="0.5" fill="rgba(255,255,255,0.55)"/>
+        <!-- fingerprint hint -->
+        <path d="M240 80 Q245 70 255 75 Q258 85 250 88" stroke="#ff9933" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M243 84 Q248 76 254 80" stroke="#ff9933" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="service-card-body">
+        <h3>Aadhaar New Enrollment</h3>
+        <p class="hn">आधार नया नामांकन</p>
+        <p>Fresh Aadhaar registration for individuals, children & senior citizens. Biometric capture on-site.</p>
+        <span class="service-tag">Walk-in Available</span>
+      </div>
+    </div>
+
+    <!-- 2 AADHAAR UPDATE -->
+    <div class="service-card">
+      <svg class="service-card-img" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="130" fill="#d6f5ef"/>
+        <rect x="35" y="20" width="155" height="88" rx="10" fill="#1e8a7a" opacity="0.9"/>
+        <rect x="35" y="20" width="155" height="16" rx="10" fill="#147a6a"/>
+        <rect x="35" y="28" width="155" height="8" fill="#147a6a"/>
+        <text x="50" y="37" font-family="Arial" font-size="7" fill="#a0fce0" font-weight="bold">AADHAAR UPDATE / आधार अपडेट</text>
+        <rect x="48" y="46" width="70" height="5" rx="2" fill="rgba(255,255,255,0.5)"/>
+        <rect x="48" y="56" width="90" height="5" rx="2" fill="rgba(255,255,255,0.35)"/>
+        <rect x="48" y="66" width="60" height="5" rx="2" fill="rgba(255,255,255,0.35)"/>
+        <rect x="48" y="80" width="128" height="14" rx="7" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <text x="56" y="91" font-family="Arial" font-size="7" fill="white">✓ Name  ✓ Address  ✓ Mobile  ✓ Photo</text>
+        <!-- pencil -->
+        <g transform="translate(202,12) rotate(35)">
+          <rect x="0" y="0" width="10" height="46" rx="2" fill="#ff9933"/>
+          <polygon points="0,46 10,46 5,58" fill="#e65c00"/>
+          <rect x="0" y="0" width="10" height="8" rx="2" fill="#444"/>
+        </g>
+        <!-- refresh arrow -->
+        <path d="M240 82 A20 20 0 1 1 258 98" stroke="#ff9933" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <polygon points="258,93 258,104 266,98" fill="#ff9933"/>
+      </svg>
+      <div class="service-card-body">
+        <h3>Aadhaar Update & Correction</h3>
+        <p class="hn">आधार अपडेट और सुधार</p>
+        <p>Update name, address, mobile number, or photo. Marriage name change also handled.</p>
+        <span class="service-tag">Quick Processing</span>
+      </div>
+    </div>
+
+    <!-- 3 PAN CARD -->
+    <div class="service-card">
+      <svg class="service-card-img" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="130" fill="#fff3cd"/>
+        <rect x="30" y="20" width="200" height="90" rx="10" fill="#c8860a" opacity="0.92"/>
+        <rect x="30" y="20" width="200" height="16" rx="10" fill="#9a6008"/>
+        <rect x="30" y="28" width="200" height="8" fill="#9a6008"/>
+        <text x="130" y="37" font-family="Arial" font-size="6.5" fill="#ffe4a0" font-weight="bold" text-anchor="middle">INCOME TAX DEPT — GOVT OF INDIA</text>
+        <text x="40" y="50" font-family="Arial" font-size="8" fill="#fff4d0" font-weight="bold">Permanent Account Number Card</text>
+        <rect x="38" y="56" width="36" height="44" rx="4" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+        <circle cx="56" cy="68" r="8" fill="rgba(255,255,255,0.5)"/>
+        <path d="M40,100 Q56,86 72,100" fill="rgba(255,255,255,0.5)"/>
+        <text x="84" y="65" font-family="Arial" font-size="6.5" fill="rgba(255,255,255,0.6)">Name</text>
+        <rect x="84" y="68" width="100" height="5" rx="2" fill="rgba(255,255,255,0.6)"/>
+        <text x="84" y="81" font-family="Arial" font-size="6.5" fill="rgba(255,255,255,0.6)">Father's Name</text>
+        <rect x="84" y="84" width="80" height="5" rx="2" fill="rgba(255,255,255,0.6)"/>
+        <text x="84" y="97" font-family="Arial" font-size="6.5" fill="rgba(255,255,255,0.6)">Date of Birth</text>
+        <rect x="84" y="100" width="60" height="5" rx="2" fill="rgba(255,255,255,0.6)"/>
+        <text x="38" y="118" font-family="Courier New" font-size="11" fill="#ffe4a0" font-weight="bold" letter-spacing="3">ABCDE1234F</text>
+        <!-- rupee symbol -->
+        <circle cx="262" cy="65" r="22" fill="rgba(255,255,255,0.15)"/>
+        <text x="262" y="73" font-family="Arial" font-size="22" text-anchor="middle" fill="rgba(255,255,255,0.8)">₹</text>
+      </svg>
+      <div class="service-card-body">
+        <h3>PAN Card Services</h3>
+        <p class="hn">पैन कार्ड सेवाएं</p>
+        <p>Apply for new PAN card or correct existing details. Individual, company & minor PAN available.</p>
+        <span class="service-tag">Same Day Apply</span>
+      </div>
+    </div>
+
+    <!-- 4 VOTER ID -->
+    <div class="service-card">
+      <svg class="service-card-img" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="130" fill="#d4f0d4"/>
+        <rect x="30" y="18" width="200" height="92" rx="10" fill="#0d6b0d" opacity="0.85"/>
+        <rect x="30" y="18" width="200" height="16" rx="10" fill="#094d09"/>
+        <rect x="30" y="26" width="200" height="8" fill="#094d09"/>
+        <text x="130" y="35" font-family="Arial" font-size="7" fill="#a0fca0" font-weight="bold" text-anchor="middle">ELECTION COMMISSION OF INDIA</text>
+        <!-- mini flag -->
+        <rect x="40" y="44" width="28" height="7" rx="1" fill="#ff9933"/>
+        <rect x="40" y="51" width="28" height="7" fill="#fff"/>
+        <rect x="40" y="58" width="28" height="7" rx="1" fill="#138808"/>
+        <circle cx="54" cy="54" r="3.5" fill="none" stroke="#00008b" stroke-width="1"/>
+        <rect x="78" y="48" width="100" height="5" rx="2" fill="rgba(255,255,255,0.55)"/>
+        <rect x="78" y="58" width="72" height="5" rx="2" fill="rgba(255,255,255,0.4)"/>
+        <rect x="78" y="68" width="86" height="5" rx="2" fill="rgba(255,255,255,0.4)"/>
+        <line x1="30" y1="82" x2="230" y2="82" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="40" y="95" font-family="Arial" font-size="7" fill="#a0fca0">EPIC No:</text>
+        <text x="78" y="95" font-family="Courier New" font-size="8" fill="white" font-weight="bold">MH/01/234/567890</text>
+        <text x="40" y="106" font-family="Arial" font-size="6.5" fill="rgba(255,255,255,0.6)">Mandangad, Ratnagiri</text>
+        <!-- ballot check circle -->
+        <circle cx="258" cy="58" r="18" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+        <path d="M249,58 L255,64 L268,50" stroke="#a0fca0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="service-card-body">
+        <h3>Voter ID Assistance</h3>
+        <p class="hn">मतदाता पहचान पत्र</p>
+        <p>New voter ID registration, corrections, and online Aadhaar linking. Guided form filling.</p>
+        <span class="service-tag">Election Ready</span>
+      </div>
+    </div>
+
+    <!-- 5 GOVERNMENT SCHEMES -->
+    <div class="service-card">
+      <svg class="service-card-img" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="130" fill="#fde8f0"/>
+        <!-- govt building -->
+        <rect x="90" y="68" width="120" height="54" fill="#b84070" opacity="0.85"/>
+        <polygon points="90,68 150,28 210,68" fill="#8a2050" opacity="0.9"/>
+        <!-- pillars -->
+        <rect x="98" y="78" width="10" height="44" fill="rgba(255,255,255,0.28)"/>
+        <rect x="114" y="78" width="10" height="44" fill="rgba(255,255,255,0.28)"/>
+        <rect x="130" y="78" width="10" height="44" fill="rgba(255,255,255,0.28)"/>
+        <rect x="146" y="78" width="10" height="44" fill="rgba(255,255,255,0.28)"/>
+        <rect x="162" y="78" width="10" height="44" fill="rgba(255,255,255,0.28)"/>
+        <rect x="178" y="78" width="10" height="44" fill="rgba(255,255,255,0.28)"/>
+        <!-- door -->
+        <rect x="132" y="96" width="36" height="26" rx="3" fill="rgba(0,0,0,0.22)"/>
+        <!-- scheme icons around building -->
+        <circle cx="44" cy="40" r="14" fill="rgba(255,153,51,0.18)" stroke="#ff9933" stroke-width="1.5"/>
+        <text x="44" y="45" font-family="Arial" font-size="14" text-anchor="middle">🏠</text>
+        <circle cx="256" cy="40" r="14" fill="rgba(255,153,51,0.18)" stroke="#ff9933" stroke-width="1.5"/>
+        <text x="256" y="45" font-family="Arial" font-size="14" text-anchor="middle">💊</text>
+        <circle cx="44" cy="100" r="14" fill="rgba(255,153,51,0.18)" stroke="#ff9933" stroke-width="1.5"/>
+        <text x="44" y="105" font-family="Arial" font-size="14" text-anchor="middle">🔥</text>
+        <circle cx="256" cy="100" r="14" fill="rgba(255,153,51,0.18)" stroke="#ff9933" stroke-width="1.5"/>
+        <text x="256" y="105" font-family="Arial" font-size="14" text-anchor="middle">🌾</text>
+        <!-- Ashoka chakra on building -->
+        <circle cx="150" cy="50" r="9" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+        <circle cx="150" cy="50" r="2.5" fill="rgba(255,255,255,0.5)"/>
+      </svg>
+      <div class="service-card-body">
+        <h3>Government Scheme Applications</h3>
+        <p class="hn">सरकारी योजना आवेदन</p>
+        <p>PM Awas, Ujjwala, Ayushman Bharat, ration card, and all central & state schemes.</p>
+        <span class="service-tag">All Schemes</span>
+      </div>
+    </div>
+
+    <!-- 6 JOB FORM -->
+    <div class="service-card">
+      <svg class="service-card-img" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="130" fill="#ddf0ff"/>
+        <rect x="60" y="14" width="130" height="100" rx="8" fill="white" stroke="#a0d8ff" stroke-width="1.5"/>
+        <rect x="60" y="14" width="130" height="22" rx="8" fill="#1e4db7"/>
+        <rect x="60" y="28" width="130" height="8" fill="#1e4db7"/>
+        <text x="125" y="28" font-family="Arial" font-size="8" fill="white" text-anchor="middle" font-weight="bold">APPLICATION FORM</text>
+        <text x="125" y="37" font-family="Arial" font-size="6.5" fill="#adc4ff" text-anchor="middle">सरकारी नौकरी आवेदन</text>
+        <rect x="72" y="46" width="106" height="5" rx="2" fill="#e8eeff"/>
+        <rect x="72" y="56" width="88" height="5" rx="2" fill="#e8eeff"/>
+        <rect x="72" y="66" width="96" height="5" rx="2" fill="#e8eeff"/>
+        <rect x="72" y="76" width="78" height="5" rx="2" fill="#e8eeff"/>
+        <rect x="72" y="87" width="9" height="9" rx="2" fill="#1e4db7"/>
+        <path d="M73.5,91.5 L76,94 L80.5,88.5" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <rect x="86" y="87" width="9" height="9" rx="2" fill="#e8eeff"/>
+        <rect x="72" y="100" width="106" height="11" rx="5.5" fill="#1e4db7"/>
+        <text x="125" y="109" font-family="Arial" font-size="7.5" fill="white" text-anchor="middle" font-weight="bold">SUBMIT APPLICATION</text>
+        <!-- floating badge -->
+        <circle cx="228" cy="42" r="24" fill="rgba(30,77,183,0.15)" stroke="#a0d8ff" stroke-width="1.5"/>
+        <text x="228" y="49" font-family="Arial" font-size="22" text-anchor="middle">🏛️</text>
+        <circle cx="232" cy="96" r="18" fill="rgba(30,77,183,0.12)" stroke="#a0d8ff" stroke-width="1.5"/>
+        <text x="232" y="103" font-family="Arial" font-size="16" text-anchor="middle">📤</text>
+      </svg>
+      <div class="service-card-body">
+        <h3>Job Form Submission</h3>
+        <p class="hn">नौकरी फॉर्म भरना</p>
+        <p>Online applications for Railway, Police, SSC, UPSC, State PSC and more. Scan & upload support.</p>
+        <span class="service-tag">All Departments</span>
+      </div>
+    </div>
+
+    <!-- 7 BIRTH/DEATH CERTIFICATE -->
+    <div class="service-card">
+      <svg class="service-card-img" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="130" fill="#ede8ff"/>
+        <!-- doc stack shadow -->
+        <rect x="52" y="24" width="180" height="90" rx="10" fill="#c0a0e8" opacity="0.4" transform="rotate(4,142,69)"/>
+        <rect x="52" y="22" width="180" height="90" rx="10" fill="#d5c0f5" opacity="0.5" transform="rotate(2,142,67)"/>
+        <rect x="52" y="20" width="180" height="90" rx="10" fill="white" stroke="#d0b0ff" stroke-width="1.5"/>
+        <rect x="52" y="20" width="180" height="24" rx="10" fill="#7c3aed"/>
+        <rect x="52" y="36" width="180" height="8" fill="#7c3aed"/>
+        <text x="142" y="33" font-family="Arial" font-size="8" fill="white" text-anchor="middle" font-weight="bold">GOVERNMENT OF MAHARASHTRA</text>
+        <text x="142" y="42" font-family="Arial" font-size="6.5" fill="#d8c0ff" text-anchor="middle">महाराष्ट्र शासन</text>
+        <!-- seal -->
+        <circle cx="84" cy="70" r="24" fill="none" stroke="#d0b0ff" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <circle cx="84" cy="70" r="15" fill="none" stroke="#d0b0ff" stroke-width="1"/>
+        <circle cx="84" cy="70" r="5" fill="#f0e8ff"/>
+        <text x="84" y="74" font-family="Arial" font-size="10" text-anchor="middle" fill="#7c3aed">🏛️</text>
+        <!-- certificate lines -->
+        <text x="122" y="58" font-family="Arial" font-size="8" fill="#7c3aed" font-weight="bold">BIRTH CERTIFICATE</text>
+        <rect x="122" y="63" width="90" height="5" rx="2" fill="#f0e8ff"/>
+        <rect x="122" y="72" width="70" height="5" rx="2" fill="#f0e8ff"/>
+        <rect x="122" y="81" width="80" height="5" rx="2" fill="#f0e8ff"/>
+        <rect x="122" y="90" width="50" height="5" rx="2" fill="#f0e8ff"/>
+        <line x1="52" y1="104" x2="232" y2="104" stroke="#d0b0ff" stroke-width="1" stroke-dasharray="3 2"/>
+        <text x="142" y="114" font-family="Arial" font-size="6.5" fill="#7c3aed" text-anchor="middle">Authorised Signature — Mandangad, Ratnagiri</text>
+      </svg>
+      <div class="service-card-body">
+        <h3>Birth & Death Certificate</h3>
+        <p class="hn">जन्म / मृत्यु प्रमाण पत्र</p>
+        <p>Apply for and download official birth and death certificates from the municipal records portal.</p>
+        <span class="service-tag">Official Docs</span>
+      </div>
+    </div>
+
+    <!-- 8 INCOME & CASTE -->
+    <div class="service-card">
+      <svg class="service-card-img" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="130" fill="#fff3e0"/>
+        <rect x="65" y="26" width="160" height="86" rx="8" fill="#ffe0b2" stroke="#ffb888" stroke-width="1.5" transform="rotate(5,145,69)"/>
+        <rect x="65" y="23" width="160" height="86" rx="8" fill="#fff8e8" stroke="#ffb888" stroke-width="1.5" transform="rotate(2.5,145,66)"/>
+        <rect x="65" y="20" width="160" height="86" rx="8" fill="white" stroke="#e8860a" stroke-width="1.5"/>
+        <rect x="65" y="20" width="160" height="20" rx="8" fill="#e8860a"/>
+        <rect x="65" y="32" width="160" height="8" fill="#e8860a"/>
+        <text x="145" y="33" font-family="Arial" font-size="7.5" fill="white" text-anchor="middle" font-weight="bold">INCOME CERTIFICATE / आय प्रमाणपत्र</text>
+        <circle cx="100" cy="73" r="24" fill="rgba(232,134,10,0.1)" stroke="#ffb888" stroke-width="1.5"/>
+        <text x="100" y="81" font-family="Arial" font-size="26" text-anchor="middle" fill="#c86a00">₹</text>
+        <text x="140" y="56" font-family="Arial" font-size="7.5" fill="#c86a00" font-weight="bold">Annual Income</text>
+        <rect x="140" y="60" width="72" height="5" rx="2" fill="#ffe0b2"/>
+        <text x="140" y="74" font-family="Arial" font-size="7.5" fill="#c86a00" font-weight="bold">Category / Caste</text>
+        <rect x="140" y="78" width="66" height="5" rx="2" fill="#ffe0b2"/>
+        <rect x="140" y="87" width="75" height="5" rx="2" fill="#ffe0b2"/>
+        <rect x="75" y="99" width="140" height="5" rx="2" fill="#e8860a" opacity="0.3"/>
+        <text x="145" y="104" font-family="Arial" font-size="6.5" fill="#c86a00" text-anchor="middle">Tahsildar, Mandangad – Ratnagiri 415203</text>
+      </svg>
+      <div class="service-card-body">
+        <h3>Income & Caste Certificate</h3>
+        <p class="hn">आय / जाति प्रमाण पत्र</p>
+        <p>Income, domicile, caste, and OBC certificate applications through the state government portal.</p>
+        <span class="service-tag">Fast Turnaround</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <p class="section-label">Why Choose Us</p>
+  <h2 class="section-title">Trusted by Thousands</h2>
+  <p class="section-hindi">हजारों लोगों का विश्वास</p>
+  <div class="divider" style="margin-bottom:46px"></div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">⚡</div><h3>Fast Service</h3><div class="wh">तेज़ सेवा</div><p>No long queues. Most services processed the same day with minimal wait.</p></div>
+    <div class="why-card"><div class="why-icon">🔒</div><h3>100% Secure</h3><div class="wh">पूर्णतः सुरक्षित</div><p>Your documents and biometric data are handled with complete privacy and care.</p></div>
+    <div class="why-card"><div class="why-icon">💰</div><h3>Affordable Fees</h3><div class="wh">किफ़ायती शुल्क</div><p>Transparent pricing. No hidden charges. Government-approved service fees only.</p></div>
+    <div class="why-card"><div class="why-icon">🤝</div><h3>Expert Guidance</h3><div class="wh">विशेषज्ञ मार्गदर्शन</div><p>Our staff explains every step in simple language — Hindi or English, your choice.</p></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <p class="section-label">About Us</p>
+      <h2 class="section-title">Sultan Enterprises Aadhar Centre</h2>
+      <p class="section-hindi">ई-सेवा केंद्र — मंडणगड, रत्नागिरी</p>
+      <div class="divider"></div>
+      <p>Sultan Enterprises Aadhar Centre is a trusted E-Seva Kendra in Mandangad, Ratnagiri, serving the local community with reliable, affordable, and efficient government service assistance. We are an authorised Aadhaar enrollment & update centre making government processes easy for every citizen of Mandangad and surrounding villages.</p>
+      <div class="about-highlights">
+        <div class="highlight"><div class="highlight-dot"></div><p>Authorised E-Seva Kendra — government-approved services</p></div>
+        <div class="highlight"><div class="highlight-dot"></div><p>Bilingual support in Hindi, English & Marathi</p></div>
+        <div class="highlight"><div class="highlight-dot"></div><p>Serving Mandangad & nearby villages for years</p></div>
+        <div class="highlight"><div class="highlight-dot"></div><p>Open Monday–Saturday, 9 AM to 7 PM</p></div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <!-- E-Seva Banner SVG -->
+      <div class="about-eseva">
+        <svg viewBox="0 0 340 130" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="ab" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a2463"/><stop offset="100%" stop-color="#1e4db7"/></linearGradient></defs>
+          <rect width="340" height="130" fill="url(#ab)"/>
+          <rect x="0" y="0" width="340" height="7" rx="3" fill="#ff9933"/>
+          <rect x="0" y="7" width="340" height="7" fill="white" opacity="0.15"/>
+          <rect x="0" y="14" width="340" height="7" rx="3" fill="#138808"/>
+          <!-- Ashoka Chakra -->
+          <circle cx="55" cy="80" r="30" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          <circle cx="55" cy="80" r="5" fill="rgba(255,255,255,0.5)"/>
+          <line x1="55" y1="50" x2="55" y2="110" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+          <line x1="25" y1="80" x2="85" y2="80" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+          <line x1="34" y1="59" x2="76" y2="101" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <line x1="76" y1="59" x2="34" y2="101" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <circle cx="55" cy="50" r="2.5" fill="rgba(255,255,255,0.4)"/>
+          <circle cx="55" cy="110" r="2.5" fill="rgba(255,255,255,0.4)"/>
+          <circle cx="25" cy="80" r="2.5" fill="rgba(255,255,255,0.4)"/>
+          <circle cx="85" cy="80" r="2.5" fill="rgba(255,255,255,0.4)"/>
+          <!-- SE circle badge -->
+          <circle cx="55" cy="80" r="16" fill="rgba(255,153,51,0.3)" stroke="#ff9933" stroke-width="1.5"/>
+          <text x="55" y="86" font-family="Georgia,serif" font-size="13" text-anchor="middle" fill="white" font-weight="bold">SE</text>
+          <!-- Text -->
+          <text x="102" y="54" font-family="Georgia,serif" font-size="18" font-weight="bold" fill="white">E-Seva Kendra</text>
+          <text x="102" y="71" font-family="Arial" font-size="11" fill="#ff9933" font-weight="bold">ई-सेवा केंद्र</text>
+          <text x="102" y="86" font-family="Arial" font-size="10" fill="#c5d5ff">Sultan Enterprises Aadhar Centre</text>
+          <text x="102" y="99" font-family="Arial" font-size="9" fill="#8aafff">Ghosalkar Complex, Bankot Road</text>
+          <text x="102" y="112" font-family="Arial" font-size="9" fill="#8aafff">Mandangad, Ratnagiri – 415203</text>
+          <!-- phone -->
+          <text x="102" y="124" font-family="Arial" font-size="8.5" fill="#adc4ff" font-weight="bold">📞 +91 99305 55145</text>
+        </svg>
+      </div>
+      <div class="about-stat-card">
+        <div class="asc-num">5000+</div>
+        <div class="asc-label"><strong>Happy Customers</strong>Mandangad & surrounding villages</div>
+      </div>
+      <div class="about-stat-card">
+        <div class="asc-num">10+</div>
+        <div class="asc-label"><strong>Government Services</strong>All in one place, under one roof</div>
+      </div>
+      <div class="about-stat-card">
+        <div class="asc-num">⭐5.0</div>
+        <div class="asc-label"><strong>Google Rating</strong>Rated by our valued customers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">Contact Us</h2>
+  <p class="section-hindi">हमसे संपर्क करें</p>
+  <div class="divider" style="margin-bottom:46px"></div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3>Sultan Enterprises Aadhar Centre</h3>
+      <p class="ch">सुल्तान एंटरप्राइज़ेस — ई-सेवा केंद्र, मंडणगड</p>
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div><strong>Phone / फ़ोन</strong><a href="tel:+919930555145">+91 99305 55145</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">💬</div>
+        <div><strong>WhatsApp</strong><a href="https://wa.me/919930555145?text=Hello%20Sultan%20Enterprises%2C%20I%20need%20government%20service%20help." target="_blank">Chat instantly on WhatsApp</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div><strong>Address / पता</strong><span>1st Floor, Ghosalkar Complex,<br>Bankot Road, Mandangad,<br>Ratnagiri – 415203</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🕐</div>
+        <div><strong>Working Hours / वेळ</strong><span>Mon–Sat: 9:00 AM – 7:00 PM<br>Sunday: Closed / बंद</span></div>
+      </div>
+      <div class="cta-btns">
+        <a href="https://wa.me/919930555145?text=Hello%20Sultan%20Enterprises%2C%20I%20need%20help%20with%20a%20government%20service." class="btn-cwa" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp करें / WhatsApp Us
+        </a>
+        <a href="https://maps.app.goo.gl/zwAyGmqd2w3zVcUm8" class="btn-cmap" target="_blank">📍 Get Directions on Google Maps</a>
+      </div>
+    </div>
+
+    <div class="map-card">
+      <iframe class="map-embed" src="https://maps.google.com/maps?q=17.9874214,73.2560768&z=17&output=embed" allowfullscreen loading="lazy"></iframe>
+      <div class="map-footer">
+        <p><strong>Sultan Enterprises Aadhar Centre</strong><br>1st Floor, Ghosalkar Complex, Bankot Road, Mandangad – 415203</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-flag">🇮🇳</div>
+  <p><strong>Sultan Enterprises Aadhar Centre</strong> — E-Seva Kendra | ई-सेवा केंद्र | Mandangad, Ratnagiri</p>
+  <p style="margin-top:4px">1st Floor, Ghosalkar Complex, Bankot Road, Mandangad – 415203</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/919930555145" target="_blank">WhatsApp</a>
+    <a href="https://maps.app.goo.gl/zwAyGmqd2w3zVcUm8" target="_blank">Google Maps</a>
+  </div>
+  <p style="margin-top:14px;font-size:.75rem;color:#4a6090">© 2025 Sultan Enterprises. All rights reserved. | Jai Hind 🙏</p>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="float-wa" href="https://wa.me/919930555145?text=Hello%20Sultan%20Enterprises%2C%20I%20need%20help%20with%20a%20government%20service." target="_blank" title="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>
